@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>일신비츠온 베트남 진출 전략 (Phase 0 Pilot)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* 기본 폰트 설정 (가독성 향상) */
+        @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+        body { font-family: 'Pretendard', sans-serif; background-color: #f8fafc; color: #334155; }
+
+        /* 필수: 차트 컨테이너 스타일링 (반응형 및 크기 제한) */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 40vh;
+            min-height: 300px;
+            max-height: 450px;
+        }
+
+        /* 커스텀 타임라인 스타일 */
+        .timeline-line {
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #e2e8f0;
+        }
+        @media (min-width: 768px) {
+            .timeline-line { left: 50%; transform: translateX(-50%); }
+        }
+
+        /* 전환 애니메이션 */
+        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="antialiased selection:bg-blue-200 selection:text-blue-900">
+
+    <!-- Chosen Palette: Warm Neutrals with Corporate Navy/Blue Accents (#f8fafc background, #1e3a8a primary text/accents, #3b82f6 secondary, #ef4444 for warnings/contrasts) -->
+    
+    <!-- Application Structure Plan: 이 SPA는 경영진 설득용 '인터랙티브 브리핑 대시보드' 구조를 가집니다. 
+         1. 도입부(핵심 요약): 12주 파일럿의 목표와 현재 상황을 데이터로 시각화하여 주의 환기.
+         2. 전략적 피벗(선택과 집중): 왜 소비재가 아닌 조명/MRO인지 비교 카드를 통해 직관적으로 설득.
+         3. 시장 포지셔닝: Chart.js 산점도를 통해 베트남 시장 내 경쟁 구도와 당사의 타겟 위치를 시각화.
+         4. 전술적 실행(제품/일정): 필터링 가능한 제품 목록과 타임라인을 통해 구체적인 실행 계획(Analog Validation 등)을 제시.
+         이 구조는 보고서의 선형적 읽기를 넘어, 'Why(왜 이 전략인가)'에서 'How(어떻게 실행할 것인가)'로 자연스럽게 사용자를 유도하도록 설계되었습니다. -->
+
+    <!-- Visualization & Content Choices: 
+         1. 핵심 요약 -> 동적 숫자 카드 (Goal: Inform / Method: HTML/CSS / Justification: 빠른 현황 파악)
+         2. 조명 vs 소비재 비교 -> 인터랙티브 플립/호버 카드 (Goal: Compare / Method: HTML/JS / Justification: 전략의 방향성 명확화)
+         3. 경쟁 구도 -> 산점도 차트 (Goal: Relationships / Method: Chart.js / Justification: 가격/품질 2축을 통한 시장 내 위치 시각화)
+         4. 타겟 SKU -> 카테고리 필터링 그리드 (Goal: Organize / Method: HTML/JS / Justification: 방대한 제품군 중 Quick Win 우선순위 도출)
+         5. 16주 로드맵 -> 수직 타임라인 (Goal: Process / Method: HTML/CSS / Justification: 아날로그 검증 및 세관 리스크를 반영한 현실적 일정 인지)
+         CONFIRMATION: NO SVG/Mermaid used. Chart.js constraints applied. -->
+
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- Navigation / Header -->
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 bg-blue-900 text-white font-bold flex items-center justify-center rounded">IS</div>
+                    <span class="font-bold text-xl text-slate-800 tracking-tight">일신비츠온 베트남 진출 전략</span>
+                </div>
+                <div class="text-sm font-medium text-slate-500 hidden sm:block">
+                    Phase 0: Kick-off & Pilot Strategy
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        
+        <!-- Section 1: Executive Summary -->
+        <section class="mb-12">
+            <h1 class="text-3xl font-extrabold text-slate-900 mb-4 tracking-tight">프로젝트: 12주 성과 창출 파일럿</h1>
+            <p class="text-lg text-slate-600 mb-8 max-w-3xl">본 대시보드는 "단순 시장 탐색"이 아닌, 철저한 리스크 통제와 <b>조명/MRO 집중</b>을 통해 12~16주 내에 베트남 현지 실질 바이어를 발굴하고 거래 가능성을 확보하기 위한 핵심 전략을 담고 있습니다.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100 border-l-4 border-l-blue-600">
+                    <p class="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-1">국내 매출 규모 (기반 역량)</p>
+                    <div class="text-3xl font-bold text-slate-800">4,955<span class="text-lg text-slate-500 font-normal">억 원</span></div>
+                    <p class="text-sm text-slate-500 mt-2">압도적 자가 물류 및 다품종 SKU 대응력 보유</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100 border-l-4 border-l-blue-400">
+                    <p class="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-1">베트남 파일럿 타겟</p>
+                    <div class="text-3xl font-bold text-slate-800">FDI <span class="text-lg text-slate-500 font-normal">한국계 공장</span></div>
+                    <p class="text-sm text-slate-500 mt-2">삼성/LG 등 협력사 중심의 MRO/조명 반복 수요 공략</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100 border-l-4 border-l-emerald-500">
+                    <p class="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-1">파일럿 성공 가능성</p>
+                    <div class="text-3xl font-bold text-emerald-600">8.0 <span class="text-lg text-slate-500 font-normal">/ 10</span></div>
+                    <p class="text-sm text-slate-500 mt-2">선택과 집중(MRO 단일화) 시 달성 가능한 목표치</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Strategic Pivot (Comparison) -->
+        <section class="bg-slate-900 rounded-2xl shadow-lg p-8 text-white mb-12 relative overflow-hidden">
+            <div class="absolute top-0 right-0 -mt-4 -mr-4 w-32 h-32 bg-blue-500 rounded-full mix-blend-multiply filter blur-2xl opacity-50"></div>
+            <div class="absolute bottom-0 left-0 -mb-4 -ml-4 w-32 h-32 bg-indigo-500 rounded-full mix-blend-multiply filter blur-2xl opacity-50"></div>
+            
+            <div class="relative z-10">
+                <h2 class="text-2xl font-bold mb-2">전략적 의사결정: 왜 '조명/MRO'인가?</h2>
+                <p class="text-slate-300 mb-8 max-w-2xl">모든 것을 다 팔 수 없습니다. 12주 내 성과를 내기 위해 소비재(건강식품 등)를 배제하고 핵심 역량에 집중해야 합니다.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- MRO Card -->
+                    <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 hover:bg-white/15 transition-colors cursor-pointer" onclick="toggleDetails('mro-details')">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-blue-300">✅ 1순위: 조명 및 MRO (채택)</h3>
+                            <span class="bg-blue-500/20 text-blue-200 text-xs px-2 py-1 rounded font-bold">집중 공략</span>
+                        </div>
+                        <ul class="space-y-2 mb-4 text-slate-200">
+                            <li><b class="text-white">리드타임:</b> 4~6주 내 샘플 거래 가능</li>
+                            <li><b class="text-white">경쟁력:</b> 일신비츠온의 본업 (다품종/빠른납기)과 100% 일치</li>
+                            <li><b class="text-white">시장성:</b> B2B 반복 거래 구조, 가격/유통 중심 경쟁</li>
+                        </ul>
+                        <div id="mro-details" class="hidden mt-4 pt-4 border-t border-white/20 text-sm text-blue-100 bg-blue-900/30 p-3 rounded">
+                            "베트남 산업단지 내 한국계 공장 700여 개. 이들이 겪는 기존 중국산의 품질 편차와 로컬 유통망의 한계를 파고드는 가성비/신뢰성 전략이 유효합니다."
+                        </div>
+                        <div class="text-xs text-slate-400 mt-2 text-center">(클릭하여 상세 논리 보기)</div>
+                    </div>
+
+                    <!-- F&B Card -->
+                    <div class="bg-slate-800/50 backdrop-blur-md rounded-xl p-6 border border-slate-700 hover:bg-slate-700/50 transition-colors cursor-pointer" onclick="toggleDetails('fnb-details')">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-slate-400">❌ 2순위: 건강식품/소비재 (보류)</h3>
+                            <span class="bg-slate-600/50 text-slate-300 text-xs px-2 py-1 rounded font-bold">후순위 배제</span>
+                        </div>
+                        <ul class="space-y-2 mb-4 text-slate-400">
+                            <li><b class="text-slate-300">리드타임:</b> 식약처 허가에만 4~6개월 이상 소요</li>
+                            <li><b class="text-slate-300">경쟁력:</b> 대기업 장악, 막대한 브랜드/마케팅 투자 필요</li>
+                            <li><b class="text-slate-300">결과:</b> 12주 파일럿 기간 내 유의미한 거래 창출 불가</li>
+                        </ul>
+                        <div id="fnb-details" class="hidden mt-4 pt-4 border-t border-slate-600 text-sm text-slate-300 bg-slate-900/50 p-3 rounded">
+                            "인허가 비용과 시간이 과도합니다. MRO를 통해 안전한 통관 루트와 바이어를 먼저 확보한 후, 확장 옵션으로 검토해야 리스크를 줄일 수 있습니다."
+                        </div>
+                        <div class="text-xs text-slate-500 mt-2 text-center">(클릭하여 상세 논리 보기)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Market Positioning (Chart) -->
+        <section class="bg-white rounded-xl shadow-sm p-6 border border-gray-100 mb-12">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-slate-900">베트남 MRO/조명 공급 경쟁 구조</h2>
+                <p class="text-slate-600 mt-1">현지 시장 내 기존 플레이어들의 위치와 일신비츠온이 파고들어야 할 '가성비 프리미엄' 포지셔닝 타겟입니다.</p>
+            </div>
+            
+            <!-- Mandatory Chart Container -->
+            <div class="chart-container">
+                <canvas id="positioningChart"></canvas>
+            </div>
+            
+            <div class="mt-6 grid grid-cols-1 sm:grid-cols-4 gap-4 text-sm">
+                <div class="p-3 bg-red-50 rounded border border-red-100">
+                    <strong class="text-red-700 block mb-1">중국산 (저가)</strong>
+                    <span class="text-slate-600">시장 70% 점유. 가격은 싸지만 품질 편차와 A/S 취약.</span>
+                </div>
+                <div class="p-3 bg-orange-50 rounded border border-orange-100">
+                    <strong class="text-orange-700 block mb-1">로컬 브랜드</strong>
+                    <span class="text-slate-600">내수 유통망 강점이나, FDI 한국계 공장 납품은 취약함.</span>
+                </div>
+                <div class="p-3 bg-gray-50 rounded border border-gray-200">
+                    <strong class="text-gray-700 block mb-1">일본산 (프리미엄)</strong>
+                    <span class="text-slate-600">품질은 최상위이나 높은 가격 장벽 존재.</span>
+                </div>
+                <div class="p-3 bg-blue-50 rounded border border-blue-200 shadow-sm">
+                    <strong class="text-blue-700 block mb-1">★ 일신비츠온 (타겟)</strong>
+                    <span class="text-slate-700 font-medium">한국계 공장 선호도 기반. 안정적 품질 + 중국산 대비 합리적 가격의 틈새 공략.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Actionable Products (Interactive Grid) -->
+        <section class="mb-12">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-6 gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900">1차 공략 SKU 포트폴리오</h2>
+                    <p class="text-slate-600 mt-1">관세(FTA) 혜택 및 현지 인증(CR Mark) 필요 여부에 따른 전략적 품목 분류입니다.</p>
+                </div>
+                <div class="flex gap-2" id="filter-buttons">
+                    <button onclick="filterProducts('all')" class="px-4 py-2 bg-slate-800 text-white text-sm font-medium rounded shadow hover:bg-slate-700 transition-colors focus:ring-2 focus:ring-offset-2 focus:ring-slate-900 active-filter" data-filter="all">전체 보기</button>
+                    <button onclick="filterProducts('quick')" class="px-4 py-2 bg-white text-slate-700 border border-slate-300 text-sm font-medium rounded shadow-sm hover:bg-slate-50 transition-colors focus:ring-2 focus:ring-offset-2 focus:ring-slate-500" data-filter="quick">Quick Win (FTA)</button>
+                    <button onclick="filterProducts('cert')" class="px-4 py-2 bg-white text-slate-700 border border-slate-300 text-sm font-medium rounded shadow-sm hover:bg-slate-50 transition-colors focus:ring-2 focus:ring-offset-2 focus:ring-slate-500" data-filter="cert">인증 필요 (CR Mark)</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="product-grid">
+                <!-- Product Items populated by JS -->
+            </div>
+        </section>
+
+        <!-- Section 5: The Roadmap (Analog Validation) -->
+        <section class="bg-white rounded-xl shadow-sm p-6 border border-gray-100 mb-12">
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-slate-900">16주 분할 실증 로드맵 (Human Validation)</h2>
+                <p class="text-slate-600 mt-2 max-w-3xl">AI로 뽑은 데이터만으로는 베트남 시장을 뚫을 수 없습니다. 현지 직원이 직접 전화하고 부딪히는 <b>'아날로그 검증'</b>과, 최근 강화된 <b>'세관 통관 리스크'</b>를 반영한 현실적인 일정입니다. (10주 과업 + 6주 물류 실증)</p>
+            </div>
+
+            <div class="relative py-8">
+                <!-- Timeline Central Line -->
+                <div class="timeline-line hidden md:block"></div>
+
+                <div class="space-y-12">
+                    <!-- Phase 1 -->
+                    <div class="relative flex flex-col md:flex-row items-center group">
+                        <div class="md:w-1/2 flex justify-start md:justify-end pr-8 pl-12 md:pl-0 mb-4 md:mb-0 relative z-10">
+                            <div class="bg-slate-50 border border-slate-200 p-5 rounded-lg shadow-sm w-full md:w-5/6 text-left md:text-right hover:border-blue-400 transition-colors">
+                                <span class="text-blue-600 font-bold text-sm tracking-widest uppercase">Phase 1 : Week 1-4</span>
+                                <h3 class="text-lg font-bold text-slate-800 mt-1">시장 검증 & 타겟 구축</h3>
+                                <p class="text-slate-600 text-sm mt-2">가격 경쟁력 분석, FTA 관세율 확정, 우선 타겟 도매업체 롱리스트(50개) 추출.</p>
+                            </div>
+                        </div>
+                        <div class="absolute left-[11px] md:left-1/2 transform md:-translate-x-1/2 w-8 h-8 rounded-full bg-blue-100 border-4 border-white flex items-center justify-center shadow z-20">
+                            <span class="text-blue-600 font-bold text-sm">1</span>
+                        </div>
+                        <div class="md:w-1/2 pl-12 md:pl-8"></div>
+                    </div>
+
+                    <!-- Phase 2 (Highlight) -->
+                    <div class="relative flex flex-col md:flex-row items-center group">
+                        <div class="md:w-1/2 pr-8 md:pr-8"></div>
+                        <div class="absolute left-[11px] md:left-1/2 transform md:-translate-x-1/2 w-8 h-8 rounded-full bg-blue-600 border-4 border-white flex items-center justify-center shadow z-20">
+                            <span class="text-white font-bold text-sm">2</span>
+                        </div>
+                        <div class="md:w-1/2 flex justify-start pl-12 md:pl-8 relative z-10">
+                            <div class="bg-blue-50 border-2 border-blue-400 p-5 rounded-lg shadow-md w-full md:w-5/6">
+                                <span class="bg-blue-600 text-white text-xs px-2 py-1 rounded font-bold mr-2 uppercase">Core Task</span>
+                                <span class="text-blue-800 font-bold text-sm tracking-widest uppercase mt-2 block">Phase 2 : Week 5-10</span>
+                                <h3 class="text-lg font-bold text-slate-900 mt-1">Analog Validation (아날로그 검증)</h3>
+                                <ul class="text-slate-700 text-sm mt-2 list-disc list-inside space-y-1">
+                                    <li>현지 직원 콜드 컨택 (전화/이메일/방문)</li>
+                                    <li>단순 제안이 아닌 "거절 사유(Why)" 파악</li>
+                                    <li>진성 바이어 숏리스트(5~8개) 압축 및 샘플 제안</li>
+                                </ul>
+                                <div class="mt-3 p-2 bg-white/60 rounded text-xs text-blue-900 font-medium border border-blue-200">
+                                    "이 시점에서 구체적 바이어 명단과 구매 의향(LOI)을 보고합니다."
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Phase 3 -->
+                    <div class="relative flex flex-col md:flex-row items-center group">
+                        <div class="md:w-1/2 flex justify-start md:justify-end pr-8 pl-12 md:pl-0 mb-4 md:mb-0 relative z-10">
+                            <div class="bg-slate-50 border border-slate-200 p-5 rounded-lg shadow-sm w-full md:w-5/6 text-left md:text-right hover:border-blue-400 transition-colors">
+                                <span class="text-slate-500 font-bold text-sm tracking-widest uppercase">Phase 3 : Week 11-16</span>
+                                <h3 class="text-lg font-bold text-slate-800 mt-1">물류 실증 & 거래 전환</h3>
+                                <p class="text-slate-600 text-sm mt-2">샘플 테스트 피드백 수집, 초도 발주 협상, MOQ/결제 조건 조정. 최근 강화된 세관 조사 리스크 헷징 기간 포함.</p>
+                            </div>
+                        </div>
+                        <div class="absolute left-[11px] md:left-1/2 transform md:-translate-x-1/2 w-8 h-8 rounded-full bg-slate-200 border-4 border-white flex items-center justify-center shadow z-20">
+                            <span class="text-slate-600 font-bold text-sm">3</span>
+                        </div>
+                        <div class="md:w-1/2 pl-12 md:pl-8"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Data Request Checklist -->
+        <section class="bg-slate-50 rounded-xl p-6 border border-slate-200 text-sm mb-8">
+            <h3 class="font-bold text-slate-800 mb-3 flex items-center gap-2">
+                <span class="text-lg">📋</span> [Action Required] 킥오프 1주 내 필수 확보 데이터
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="flex items-start gap-2"><div class="mt-1 w-2 h-2 rounded-full bg-red-500 shrink-0"></div><span class="text-slate-700">제품 리스트 (SKU & 규격)</span></div>
+                <div class="flex items-start gap-2"><div class="mt-1 w-2 h-2 rounded-full bg-red-500 shrink-0"></div><span class="text-slate-700">공급 단가 (EXW/FOB)</span></div>
+                <div class="flex items-start gap-2"><div class="mt-1 w-2 h-2 rounded-full bg-red-500 shrink-0"></div><span class="text-slate-700">제품별 최소주문수량 (MOQ)</span></div>
+                <div class="flex items-start gap-2"><div class="mt-1 w-2 h-2 rounded-full bg-red-500 shrink-0"></div><span class="text-slate-700">인증 보유 현황 (제품별)</span></div>
+            </div>
+            <p class="text-slate-500 mt-4 italic">"예쁜 보고서가 아니라 실제로 팔 수 있는 구조를 짜기 위해 원가와 스펙 데이터가 즉시 필요합니다." - PM</p>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 py-6 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 text-center text-slate-400 text-sm">
+            Generated for Ilshin Bizone Vietnam Expansion Strategy Consulting. Confidential & Proprietary.
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // 1. UI Interaction Logic
+        function toggleDetails(id) {
+            const el = document.getElementById(id);
+            if (el.classList.contains('hidden')) {
+                el.classList.remove('hidden');
+                el.classList.add('fade-in');
+            } else {
+                el.classList.add('hidden');
+                el.classList.remove('fade-in');
+            }
+        }
+
+        // 2. Product Data & Filtering Logic
+        const products = [
+            { id: 1, name: 'T벌브 (50W E26/E39)', category: 'quick', desc: '산업용 기본 램프. 한-베 FTA 적용 가능 품목으로 관세 장벽이 낮아 즉시 투입 가능.', tags: ['조명', 'FTA관세 면제'] },
+            { id: 2, name: '절연테이프·케이블타이', category: 'quick', desc: '모든 전기 현장의 필수 MRO 소모품. 중국산 저가 공세가 심하나 품질 불만이 많아 대체 수요 존재.', tags: ['MRO', '빠른 회전율'] },
+            { id: 3, name: '사무·상업용 LED 패널', category: 'quick', desc: '규격화가 용이하여 대량 구매가 발생하는 품목. 단, 가격 경쟁이 치열하여 마진 관리가 핵심.', tags: ['조명', '대량수요'] },
+            { id: 4, name: '원형 LED 직부 / 다운라이트', category: 'cert', desc: '건설/인테리어 수요가 확실하나 현지 통관 및 판매를 위해 CR Mark 인증 취득이 필수적임.', tags: ['조명', '인증필수'] },
+            { id: 5, name: '공장등 DC 고효율 (High Bay)', category: 'cert', desc: '전력 효율과 내구성을 중시하는 산업단지 내 필수품. 인증 후 고마진 타겟팅 가능.', tags: ['산업용', '인증필수'] },
+            { id: 6, name: '차단기 (MCB, MCCB 소형)', category: 'quick', desc: '안전성 신뢰도가 중요하여 로컬/중국산 대신 한국산 선호도가 있는 프로젝트 단위 MRO.', tags: ['전기자재', '신뢰도'] }
+        ];
+
+        function renderProducts(filterType) {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = ''; // Clear current
+            
+            const filtered = products.filter(p => filterType === 'all' || p.category === filterType);
+            
+            filtered.forEach(p => {
+                const isQuick = p.category === 'quick';
+                const badgeColor = isQuick ? 'bg-blue-100 text-blue-800 border-blue-200' : 'bg-orange-100 text-orange-800 border-orange-200';
+                const badgeText = isQuick ? 'Quick Win' : '인증 필요';
+                
+                const card = document.createElement('div');
+                card.className = 'bg-white border border-gray-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow fade-in flex flex-col h-full';
+                card.innerHTML = `
+                    <div class="flex justify-between items-start mb-3">
+                        <h3 class="font-bold text-slate-800 text-lg leading-tight">${p.name}</h3>
+                        <span class="text-[10px] font-bold px-2 py-1 rounded border ${badgeColor} whitespace-nowrap">${badgeText}</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-4 flex-grow">${p.desc}</p>
+                    <div class="flex flex-wrap gap-1 mt-auto">
+                        ${p.tags.map(tag => `<span class="bg-slate-100 text-slate-500 text-xs px-2 py-1 rounded">${tag}</span>`).join('')}
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterProducts(type) {
+            // Update active button styling
+            const buttons = document.querySelectorAll('#filter-buttons button');
+            buttons.forEach(btn => {
+                if (btn.dataset.filter === type) {
+                    btn.classList.remove('bg-white', 'text-slate-700');
+                    btn.classList.add('bg-slate-800', 'text-white');
+                } else {
+                    btn.classList.add('bg-white', 'text-slate-700');
+                    btn.classList.remove('bg-slate-800', 'text-white');
+                }
+            });
+            // Render filtered data
+            renderProducts(type);
+        }
+
+        // 3. Chart.js Initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts('all'); // Initial render
+
+            const ctx = document.getElementById('positioningChart').getContext('2d');
+            
+            // Scatter Plot Data (Price vs Quality)
+            const data = {
+                datasets: [
+                    {
+                        label: '중국산 (Low-end)',
+                        data: [{ x: 2, y: 3 }], // x: Price, y: Quality
+                        backgroundColor: 'rgba(239, 68, 68, 0.7)', // Red
+                        pointRadius: 15,
+                        pointHoverRadius: 20
+                    },
+                    {
+                        label: '로컬 브랜드',
+                        data: [{ x: 4, y: 5 }],
+                        backgroundColor: 'rgba(249, 115, 22, 0.7)', // Orange
+                        pointRadius: 12,
+                        pointHoverRadius: 16
+                    },
+                    {
+                        label: '일본산 (High-end)',
+                        data: [{ x: 9, y: 9 }],
+                        backgroundColor: 'rgba(100, 116, 139, 0.7)', // Slate
+                        pointRadius: 10,
+                        pointHoverRadius: 14
+                    },
+                    {
+                        label: '일신비츠온 (Target)',
+                        data: [{ x: 6, y: 8 }],
+                        backgroundColor: 'rgba(37, 99, 235, 1)', // Blue
+                        pointRadius: 18,
+                        pointHoverRadius: 24,
+                        pointStyle: 'rectRot' // Distinct shape
+                    }
+                ]
+            };
+
+            const config = {
+                type: 'scatter',
+                data: data,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false, // Critical for container to control height
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { usePointStyle: true, padding: 20, font: { family: 'Pretendard' } }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                            titleFont: { family: 'Pretendard', size: 14 },
+                            bodyFont: { family: 'Pretendard', size: 13 },
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    return label + ' (가격: ' + context.parsed.x + ', 신뢰성: ' + context.parsed.y + ')';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: { display: true, text: '가격 (Price) ➔', font: { weight: 'bold', family: 'Pretendard' } },
+                            min: 0, max: 10,
+                            ticks: { display: false },
+                            grid: { color: '#f1f5f9' }
+                        },
+                        y: {
+                            title: { display: true, text: '품질 및 신뢰성 (Quality) ➔', font: { weight: 'bold', family: 'Pretendard' } },
+                            min: 0, max: 10,
+                            ticks: { display: false },
+                            grid: { color: '#f1f5f9' }
+                        }
+                    },
+                    animation: {
+                        duration: 2000,
+                        easing: 'easeOutQuart'
+                    }
+                }
+            };
+
+            new Chart(ctx, config);
+        });
+    </script>
+</body>
+</html>
